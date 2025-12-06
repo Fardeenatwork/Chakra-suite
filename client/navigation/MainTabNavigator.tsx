@@ -3,13 +3,21 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { Platform, StyleSheet } from "react-native";
-import HomeStackNavigator from "@/navigation/HomeStackNavigator";
-import ProfileStackNavigator from "@/navigation/ProfileStackNavigator";
+
+import WorkspaceStackNavigator from "@/navigation/WorkspaceStackNavigator";
+import SearchStackNavigator from "@/navigation/SearchStackNavigator";
+import WalletStackNavigator from "@/navigation/WalletStackNavigator";
+import FlowsStackNavigator from "@/navigation/FlowsStackNavigator";
+import LifeStackNavigator from "@/navigation/LifeStackNavigator";
 import { useTheme } from "@/hooks/useTheme";
+import { ChakraColors } from "@/constants/theme";
 
 export type MainTabParamList = {
-  HomeTab: undefined;
-  ProfileTab: undefined;
+  WorkspaceTab: undefined;
+  SearchTab: undefined;
+  WalletTab: undefined;
+  FlowsTab: undefined;
+  LifeTab: undefined;
 };
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -19,9 +27,9 @@ export default function MainTabNavigator() {
 
   return (
     <Tab.Navigator
-      initialRouteName="HomeTab"
+      initialRouteName="WorkspaceTab"
       screenOptions={{
-        tabBarActiveTintColor: theme.tabIconSelected,
+        tabBarActiveTintColor: ChakraColors.primary,
         tabBarInactiveTintColor: theme.tabIconDefault,
         tabBarStyle: {
           position: "absolute",
@@ -44,22 +52,52 @@ export default function MainTabNavigator() {
       }}
     >
       <Tab.Screen
-        name="HomeTab"
-        component={HomeStackNavigator}
+        name="WorkspaceTab"
+        component={WorkspaceStackNavigator}
         options={{
-          title: "Home",
+          title: "Workspace",
           tabBarIcon: ({ color, size }) => (
-            <Feather name="home" size={size} color={color} />
+            <Feather name="clipboard" size={size} color={color} />
           ),
         }}
       />
       <Tab.Screen
-        name="ProfileTab"
-        component={ProfileStackNavigator}
+        name="SearchTab"
+        component={SearchStackNavigator}
         options={{
-          title: "Profile",
+          title: "Search",
           tabBarIcon: ({ color, size }) => (
-            <Feather name="user" size={size} color={color} />
+            <Feather name="search" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="WalletTab"
+        component={WalletStackNavigator}
+        options={{
+          title: "Wallet",
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="credit-card" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="FlowsTab"
+        component={FlowsStackNavigator}
+        options={{
+          title: "Flows",
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="zap" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="LifeTab"
+        component={LifeStackNavigator}
+        options={{
+          title: "Life",
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="activity" size={size} color={color} />
           ),
         }}
       />

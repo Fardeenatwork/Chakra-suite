@@ -1,25 +1,24 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-
-import ProfileScreen from "@/screens/ProfileScreen";
+import WalletScreen from "@/screens/WalletScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
-export type ProfileStackParamList = {
-  Profile: undefined;
+export type WalletStackParamList = {
+  Wallet: undefined;
 };
 
-const Stack = createNativeStackNavigator<ProfileStackParamList>();
+const Stack = createNativeStackNavigator<WalletStackParamList>();
 
-export default function ProfileStackNavigator() {
+export default function WalletStackNavigator() {
   const screenOptions = useScreenOptions();
 
   return (
     <Stack.Navigator screenOptions={screenOptions}>
       <Stack.Screen
-        name="Profile"
-        component={ProfileScreen}
+        name="Wallet"
+        component={WalletScreen}
         options={{
-          title: "Profile",
+          headerTitle: "Wallet",
         }}
       />
     </Stack.Navigator>
